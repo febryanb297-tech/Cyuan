@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyuan - Manajemen Keuangan UMKM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        :root {
+            --peach: #FFDAC7;
+            --mint: #B5EAD7;
+            --lavender: #C7CEEA;
+            --light-peach: #FFE8E0;
+            --light-mint: #E2F2EB;
+            --light-lavender: #E8EBFA;
+            --dark-peach: #E6B89C;
+            --dark-mint: #8FD3C1;
+            --dark-lavender: #9FA8DA;
+        }
+        
+        * {
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+            border-radius: 12px !important;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #444;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .container-custom {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn-primary {
+            background-color: var(--lavender);
+            border-color: var(--dark-lavender);
+            color: #5a5a5a;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--dark-lavender);
+            border-color: var(--dark-lavender);
+            color: #fff;
+        }
+        
+        .btn-success {
+            background-color: var(--mint);
+            border-color: var(--dark-mint);
+            color: #5a5a5a;
+            font-weight: 600;
+        }
+        
+        .btn-success:hover, .btn-success:focus {
+            background-color: var(--dark-mint);
+            border-color: var(--dark-mint);
+            color: #fff;
+        }
+        
+        .btn-warning {
+            background-color: var(--peach);
+            border-color: var(--dark-peach);
+            color: #5a5a5a;
+            font-weight: 600;
+        }
+        
+        .btn-warning:hover, .btn-warning:focus {
+            background-color: var(--dark-peach);
+            border-color: var(--dark-peach);
+            color: #fff;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background-color: var(--light-lavender);
+            border-bottom: 2px solid var(--lavender);
+            font-weight: 700;
+            color: #5a5a5a;
+            padding: 15px 20px;
+        }
+        
+        .bg-peach {
+            background-color: var(--peach) !important;
+        }
+        
+        .bg-mint {
+            background-color: var(--mint) !important;
+        }
+        
+        .bg-lavender {
+            background-color: var(--lavender) !important;
+        }
+        
+        .nav-tabs {
+            border-bottom: 2px solid var(--lavender);
+        }
+        
+        .nav-tabs .nav-link {
+            color: #777;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--light-lavender);
+            color: #5a5a5a;
+            border-bottom: 3px solid var(--lavender);
+        }
+        
+        .form-control, .form-select {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--lavender);
+            box-shadow: 0 0 0 0.25rem rgba(199, 206, 234, 0.25);
+        }
+        
+        .input-group-text {
+            background-color: var(--light-lavender);
+            border: 1px solid #ddd;
+            color: #777;
+        }
+        
+        .maskot-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .maskot {
+            width: 100%;
+            height: 100%;
+            background-color: var(--peach);
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .maskot-face {
+            font-size: 60px;
+            transition: all 0.5s;
+        }
+        
+        .maskot-message {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--light-lavender);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .maskot-message.show {
+            opacity: 1;
+        }
+        
+        .maskot-container:hover .maskot-message {
+            opacity: 1;
+        }
+        
+        .badge-imut {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .motivation-box {
+            background-color: var(--light-peach);
+            padding: 20px;
+            border-left: 5px solid var(--peach);
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 18px;
+            color: #5a5a5a;
+        }
+        
+        .finance-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .finance-item-income {
+            border-left-color: var(--mint);
+            background-color: rgba(181, 234, 215, 0.2);
+        }
+        
+        .finance-item-expense {
+            border-left-color: var(--peach);
+            background-color: rgba(255, 218, 199, 0.2);
+        }
+        
+        .finance-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .amount-income {
+            color: #28a745;
+            font-weight: 700;
+        }
+        
+        .amount-expense {
+            color: #dc3545;
+            font-weight: 700;
+        }
+        
+        .balance-positive {
+            color: #28a745;
+        }
+        
+        .balance-negative {
+            color: #dc3545;
+        }
+        
+        .balance-neutral {
+            color: #6c757d;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background-color: var(--light-lavender);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--dark-lavender);
+            font-size: 24px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .login-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding-top: 50px;
+        }
+        
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-lavender);
+        }
+        
+        .welcome-message {
+            font-size: 18px;
+            color: #777;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--lavender);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            color: #5a5a5a;
+            margin: 0 auto 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container-custom {
+                padding: 0 10px;
+            }
+            
+            .maskot-container {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .maskot-face {
+                font-size: 50px;
+            }
+            
+            .notification {
+                right: 10px;
+                left: 10px;
+                max-width: calc(100% - 20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Aplikasi Container -->
+    <div id="app-container">
+        <!-- Login Screen (Tampilan Awal) -->
+        <div id="login-screen" class="login-container">
+            <div class="login-logo">
+                <h1 class="navbar-brand">Cyuan</h1>
+                <p class="welcome-message">Teman pencatatan keuangan UMKM</p>
+            </div>
+            
+            <div class="maskot-container mb-4">
+                <div class="maskot">
+                    <div class="maskot-face">😊</div>
+                </div>
+                <div class="maskot-message">Halo! Yuk, catat keuanganmu hari ini</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header bg-lavender">
+                    Masuk ke Akun Cyuan
+                </div>
+                <div class="card-body p-4">
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label for="login-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="login-email" placeholder="nama@email.com" required>
+                            <div class="invalid-feedback">Email tidak valid</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="login-password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="login-password" placeholder="Minimal 6 karakter" required>
+                            <div class="invalid-feedback">Password minimal 6 karakter</div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember-me">
+                            <label class="form-check-label" for="remember-me">Ingat saya</label>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Masuk</button>
+                            <button type="button" id="show-register" class="btn btn-outline-secondary">Belum punya akun? Daftar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <p class="text-muted">"Sedikit tapi konsisten lebih hebat" 💪</p>
+            </div>
+        </div>
+        
+        <!-- Register Screen -->
+        <div id="register-screen" class="login-container hidden">
+            <div class="login-logo">
+                <h1 class="navbar-brand">Cyuan</h1>
+                <p class="welcome-message">Daftar akun baru</p>
+            </div>
+            
+            <div class="maskot-container mb-4">
+                <div class="maskot">
+                    <div class="maskot-face">👋</div>
+                </div>
+                <div class="maskot-message">Senang bertemu denganmu!</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header bg-lavender">
+                    Daftar Akun Baru
+                </div>
+                <div class="card-body p-4">
+                    <form id="register-form">
+                        <div class="mb-3">
+                            <label for="register-name" class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="register-name" placeholder="Nama kamu" required>
+                            <div class="invalid-feedback">Nama harus diisi</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="register-email" placeholder="nama@email.com" required>
+                            <div class="invalid-feedback">Email tidak valid</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-business" class="form-label">Nama Usaha</label>
+                            <input type="text" class="form-control" id="register-business" placeholder="Nama usaha/bisnis" required>
+                            <div class="invalid-feedback">Nama usaha harus diisi</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-business-type" class="form-label">Jenis Usaha</label>
+                            <select class="form-select" id="register-business-type" required>
+                                <option value="">Pilih jenis usaha</option>
+                                <option value="Makanan & Minuman">Makanan & Minuman</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Jasa">Jasa</option>
+                                <option value="Retail">Retail</option>
+                                <option value="Pertanian">Pertanian</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                            <div class="invalid-feedback">Jenis usaha harus dipilih</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="register-password" placeholder="Minimal 6 karakter" required>
+                            <div class="invalid-feedback">Password minimal 6 karakter</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-confirm-password" class="form-label">Konfirmasi Password</label>
+                            <input type="password" class="form-control" id="register-confirm-password" placeholder="Ketik ulang password" required>
+                            <div class="invalid-feedback">Password tidak cocok</div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Daftar Sekarang</button>
+                            <button type="button" id="show-login" class="btn btn-outline-secondary">Sudah punya akun? Masuk</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <p class="text-muted">"Keuangan rapi, bisnis pun sehat" 💼</p>
+            </div>
+        </div>
+        
+        <!-- Main App Screen (Setelah Login) -->
+        <div id="main-app" class="hidden">
+            <!-- Navigation -->
+            <nav class="navbar navbar-light bg-light shadow-sm">
+                <div class="container-custom">
+                    <a class="navbar-brand" href="#">Cyuan</a>
+                    <div class="d-flex align-items-center">
+                        <span class="me-3" id="user-business-name"></span>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" href="#" id="profile-link"><i class="bi bi-person me-2"></i>Profil</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="logout-link"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- Main Content -->
+            <div class="container-custom mt-4">
+                <!-- Maskot dan Badge -->
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="maskot-container">
+                            <div class="maskot">
+                                <div class="maskot-face" id="maskot-face">😊</div>
+                            </div>
+                            <div class="maskot-message" id="maskot-message">Halo! Yuk, catat keuanganmu hari ini</div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card h-100">
+                            <div class="card-header bg-peach">
+                                <i class="bi bi-award me-2"></i>Badge Cyuan-mu
+                            </div>
+                            <div class="card-body d-flex flex-wrap align-items-center">
+                                <div class="badge-imut bg-mint" id="badge-1">Anak Rajin</div>
+                                <div class="badge-imut bg-lavender" id="badge-2">Pejuang Cuan</div>
+                                <div class="badge-imut bg-peach hidden" id="badge-3">Pencatat Setia</div>
+                                <div class="badge-imut bg-mint hidden" id="badge-4">Master Keuangan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Motivation Box -->
+                <div class="motivation-box" id="motivation-text">
+                    "Sedikit tapi konsisten lebih hebat"
+                </div>
+                
+                <!-- Balance Overview -->
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-mint">
+                                <i class="bi bi-arrow-down-circle me-2"></i>Pemasukan
+                            </div>
+                            <div class="card-body">
+                                <h3 class="amount-income" id="total-income">Rp 0</h3>
+                                <p class="text-muted mb-0">Bulan ini</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-peach">
+                                <i class="bi bi-arrow-up-circle me-2"></i>Pengeluaran
+                            </div>
+                            <div class="card-body">
+                                <h3 class="amount-expense" id="total-expense">Rp 0</h3>
+                                <p class="text-muted mb-0">Bulan ini</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-lavender">
+                                <i class="bi bi-cash-stack me-2"></i>Saldo
+                            </div>
+                            <div class="card-body">
+                                <h3 id="total-balance" class="balance-neutral">Rp 0</h3>
+                                <p class="text-muted mb-0">Sampai hari ini</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Input Form -->
+                <div class="card mb-4">
+                    <div class="card-header bg-lavender">
+                        <i class="bi bi-plus-circle me-2"></i>Tambah Pencatatan
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="finance-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="finance-type" class="form-label">Jenis</label>
+                                    <select class="form-select" id="finance-type" required>
+                                        <option value="">Pilih jenis</option>
+                                        <option value="income">Pemasukan</option>
+                                        <option value="expense">Pengeluaran</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="finance-amount" class="form-label">Jumlah (Rp)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">Rp</span>
+                                        <input type="number" class="form-control" id="finance-amount" placeholder="0" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="finance-description" class="form-label">Keterangan</label>
+                                <input type="text" class="form-control" id="finance-description" placeholder="Misal: Penjualan hari ini, beli bahan baku, dll." required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="finance-category" class="form-label">Kategori</label>
+                                <select class="form-select" id="finance-category" required>
+                                    <option value="">Pilih kategori</option>
+                                    <option value="Penjualan">Penjualan</option>
+                                    <option value="Bahan Baku">Bahan Baku</option>
+                                    <option value="Operasional">Operasional</option>
+                                    <option value="Gaji">Gaji</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Simpan Pencatatan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Finance List -->
+                <div class="card">
+                    <div class="card-header bg-lavender d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="bi bi-list-check me-2"></i>Riwayat Pencatatan
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary me-2" id="filter-all">Semua</button>
+                            <button class="btn btn-sm btn-outline-success me-2" id="filter-income">Pemasukan</button>
+                            <button class="btn btn-sm btn-outline-warning" id="filter-expense">Pengeluaran</button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="finance-list">
+                            <!-- Data akan dimasukkan di sini melalui JavaScript -->
+                            <div class="p-4 text-center text-muted">
+                                <i class="bi bi-cash-stack display-6 mb-3"></i>
+                                <p>Belum ada pencatatan keuangan. Mulai tambahkan pencatatan pertama Anda!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="container-custom">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <button class="btn btn-outline-secondary w-100" id="nav-dashboard">
+                                <i class="bi bi-house-door d-block mb-1"></i>
+                                <small>Beranda</small>
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-outline-secondary w-100" id="nav-add">
+                                <i class="bi bi-plus-circle d-block mb-1"></i>
+                                <small>Tambah</small>
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-outline-secondary w-100" id="nav-profile">
+                                <i class="bi bi-person d-block mb-1"></i>
+                                <small>Profil</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="container-custom mt-4 hidden">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">Profil Saya</h2>
+                <button class="btn btn-outline-secondary" id="back-to-main">
+                    <i class="bi bi-arrow-left me-1"></i>Kembali
+                </button>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header bg-lavender">
+                    <i class="bi bi-person-circle me-2"></i>Informasi Akun
+                </div>
+                <div class="card-body p-4">
+                    <div class="user-avatar mb-4">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    
+                    <form id="profile-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="profile-name" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="profile-name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="profile-email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="profile-email" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="profile-business" class="form-label">Nama Usaha</label>
+                                <input type="text" class="form-control" id="profile-business" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="profile-business-type" class="form-label">Jenis Usaha</label>
+                                <select class="form-select" id="profile-business-type" required>
+                                    <option value="">Pilih jenis usaha</option>
+                                    <option value="Makanan & Minuman">Makanan & Minuman</option>
+                                    <option value="Fashion">Fashion</option>
+                                    <option value="Jasa">Jasa</option>
+                                    <option value="Retail">Retail</option>
+                                    <option value="Pertanian">Pertanian</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="profile-password" class="form-label">Password Baru (biarkan kosong jika tidak ingin mengubah)</label>
+                            <input type="password" class="form-control" id="profile-password" placeholder="Minimal 6 karakter">
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header bg-peach">
+                    <i class="bi bi-info-circle me-2"></i>Tentang Cyuan
+                </div>
+                <div class="card-body p-4">
+                    <p>Cyuan adalah teman pencatatan keuangan UMKM yang dirancang untuk membantu Anda mencatat pemasukan dan pengeluaran secara teratur.</p>
+                    <p class="mb-0">Dengan Cyuan, keuangan bisnis Anda akan lebih rapi dan terkontrol, sehingga membantu pengambilan keputusan yang lebih baik untuk keberlanjutan usaha.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div id="notification-message"></div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data dan State Aplikasi
+        let currentUser = null;
+        let financeRecords = [];
+        let currentFilter = 'all';
+        
+        // Motivasi quotes
+        const motivationQuotes = [
+            "Sedikit tapi konsisten lebih hebat",
+            "Cuan kecil tetap cuan, yang penting konsisten",
+            "Keuangan rapi, hati pun senang",
+            "Langkah kecil hari ini, kesuksesan besar esok hari",
+            "Pencatatan rutin membawa berkah",
+            "Setiap rupiah penting untuk masa depan usahamu",
+            "Hidup lebih tenang saat keuangan tercatat rapi",
+            "Konsistensi adalah kunci kesuksesan keuangan"
+        ];
+        
+        // Pesan maskot berdasarkan aktivitas
+        const maskotMessages = {
+            happy: [
+                "Hebat! Kamu rajin mencatat hari ini!",
+                "Wah, keuanganmu semakin rapi!",
+                "Lanjutkan kebiasaan baikmu!",
+                "Keren! Pencatatanmu konsisten!"
+            ],
+            neutral: [
+                "Halo! Yuk, catat keuanganmu hari ini",
+                "Jangan lupa catat pemasukan/pengeluaran hari ini",
+                "Ayo, sedikit waktu untuk mencatat keuangan",
+                "Keuangan tercatat, bisnis pun berkembang"
+            ],
+            sad: [
+                "Wah, sudah beberapa hari tidak mencatat nih",
+                "Cyuan kangen dicatet hari ini",
+                "Jangan sampai keuanganmu terlupakan ya",
+                "Yuk, luangkan waktu sebentar untuk mencatat"
+            ]
+        };
+        
+        // Inisialisasi Aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            setupEventListeners();
+            
+            // Cek apakah user sudah login
+            checkLoginStatus();
+        });
+        
+        // Fungsi inisialisasi aplikasi
+        function initApp() {
+            // Inisialisasi data di localStorage jika belum ada
+            if (!localStorage.getItem('cyuan_users')) {
+                localStorage.setItem('cyuan_users', JSON.stringify([]));
+            }
+            
+            if (!localStorage.getItem('cyuan_finance')) {
+                localStorage.setItem('cyuan_finance', JSON.stringify([]));
+            }
+            
+            if (!localStorage.getItem('cyuan_sessions')) {
+                localStorage.setItem('cyuan_sessions', JSON.stringify({}));
+            }
+            
+            // Register service worker untuk PWA
+            registerServiceWorker();
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login/Register events
+            document.getElementById('show-register').addEventListener('click', showRegister);
+            document.getElementById('show-login').addEventListener('click', showLogin);
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+            document.getElementById('logout-link').addEventListener('click', handleLogout);
+            
+            // Main app events
+            document.getElementById('finance-form').addEventListener('submit', addFinanceRecord);
+            document.getElementById('profile-form').addEventListener('submit', updateProfile);
+            
+            // Navigation events
+            document.getElementById('nav-dashboard').addEventListener('click', showDashboard);
+            document.getElementById('nav-add').addEventListener('click', scrollToAddForm);
+            document.getElementById('nav-profile').addEventListener('click', showProfileScreen);
+            document.getElementById('back-to-main').addEventListener('click', showDashboard);
+            document.getElementById('profile-link').addEventListener('click', showProfileScreen);
+            
+            // Filter events
+            document.getElementById('filter-all').addEventListener('click', () => filterRecords('all'));
+            document.getElementById('filter-income').addEventListener('click', () => filterRecords('income'));
+            document.getElementById('filter-expense').addEventListener('click', () => filterRecords('expense'));
+            
+            // Maskot hover event
+            document.querySelector('.maskot-container').addEventListener('mouseenter', function() {
+                document.getElementById('maskot-message').classList.add('show');
+            });
+            
+            document.querySelector('.maskot-container').addEventListener('mouseleave', function() {
+                document.getElementById('maskot-message').classList.remove('show');
+            });
+        }
+        
+        // Cek status login
+        function checkLoginStatus() {
+            const sessions = JSON.parse(localStorage.getItem('cyuan_sessions'));
+            const now = new Date().getTime();
+            
+            // Cek jika ada session yang masih valid (24 jam)
+            if (sessions.userId && sessions.expiry > now) {
+                const users = JSON.parse(localStorage.getItem('cyuan_users'));
+                const user = users.find(u => u.id === sessions.userId);
+                
+                if (user) {
+                    currentUser = user;
+                    loadUserData();
+                    showMainApp();
+                    return;
+                }
+            }
+            
+            // Jika tidak ada session yang valid, tampilkan login screen
+            showLoginScreen();
+        }
+        
+        // Tampilkan login screen
+        function showLoginScreen() {
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('register-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('profile-screen').classList.add('hidden');
+        }
+        
+        // Tampilkan register screen
+        function showRegister() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('register-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('profile-screen').classList.add('hidden');
+        }
+        
+        // Tampilkan login screen
+        function showLogin() {
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('register-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('profile-screen').classList.add('hidden');
+        }
+        
+        // Tampilkan main app
+        function showMainApp() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('register-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            document.getElementById('profile-screen').classList.add('hidden');
+            
+            // Update UI dengan data user
+            updateUserUI();
+            loadFinanceData();
+            updateMotivation();
+            updateMaskot();
+            updateBadges();
+        }
+        
+        // Tampilkan dashboard
+        function showDashboard() {
+            document.getElementById('main-app').classList.remove('hidden');
+            document.getElementById('profile-screen').classList.add('hidden');
+            
+            // Scroll ke atas
+            window.scrollTo(0, 0);
+        }
+        
+        // Tampilkan profile screen
+        function showProfileScreen(e) {
+            if (e) e.preventDefault();
+            
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('profile-screen').classList.remove('hidden');
+            
+            // Load data user ke form profile
+            loadProfileData();
+            
+            // Scroll ke atas
+            window.scrollTo(0, 0);
+        }
+        
+        // Scroll ke form tambah
+        function scrollToAddForm() {
+            document.getElementById('finance-form').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+            
+            // Validasi email
+            if (!validateEmail(email)) {
+                showNotification('Email tidak valid', 'error');
+                document.getElementById('login-email').classList.add('is-invalid');
+                return;
+            }
+            
+            // Validasi password
+            if (password.length < 6) {
+                showNotification('Password minimal 6 karakter', 'error');
+                document.getElementById('login-password').classList.add('is-invalid');
+                return;
+            }
+            
+            // Cek user di localStorage
+            const users = JSON.parse(localStorage.getItem('cyuan_users'));
+            const user = users.find(u => u.email === email);
+            
+            if (!user) {
+                showNotification('Email tidak terdaftar', 'error');
+                return;
+            }
+            
+            // Simple password check (dalam implementasi nyata harusnya menggunakan hash)
+            if (user.password !== simpleHash(password)) {
+                showNotification('Password salah', 'error');
+                return;
+            }
+            
+            // Set current user
+            currentUser = user;
+            
+            // Buat session
+            const sessions = JSON.parse(localStorage.getItem('cyuan_sessions'));
+            const now = new Date().getTime();
+            const expiry = rememberMe ? now + (30 * 24 * 60 * 60 * 1000) : now + (24 * 60 * 60 * 1000); // 30 hari atau 1 hari
+            
+            sessions.userId = user.id;
+            sessions.expiry = expiry;
+            localStorage.setItem('cyuan_sessions', JSON.stringify(sessions));
+            
+            // Tampilkan main app
+            showNotification(`Selamat datang, ${user.name}!`, 'success');
+            showMainApp();
+        }
+        
+        // Handle register
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const business = document.getElementById('register-business').value;
+            const businessType = document.getElementById('register-business-type').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // Validasi
+            let isValid = true;
+            
+            // Reset validasi
+            document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+            
+            if (name.trim() === '') {
+                document.getElementById('register-name').classList.add('is-invalid');
+                isValid = false;
+            }
+            
+            if (!validateEmail(email)) {
+                document.getElementById('register-email').classList.add('is-invalid');
+                isValid = false;
+            }
+            
+            if (business.trim() === '') {
+                document.getElementById('register-business').classList.add('is-invalid');
+                isValid = false;
+            }
+            
+            if (businessType === '') {
+                document.getElementById('register-business-type').classList.add('is-invalid');
+                isValid = false;
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('register-password').classList.add('is-invalid');
+                isValid = false;
+            }
+            
+            if (password !== confirmPassword) {
+                document.getElementById('register-confirm-password').classList.add('is-invalid');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                showNotification('Harap periksa kembali data yang diisi', 'error');
+                return;
+            }
+            
+            // Cek apakah email sudah terdaftar
+            const users = JSON.parse(localStorage.getItem('cyuan_users'));
+            const existingUser = users.find(u => u.email === email);
+            
+            if (existingUser) {
+                showNotification('Email sudah terdaftar', 'error');
+                document.getElementById('register-email').classList.add('is-invalid');
+                return;
+            }
+            
+            // Buat user baru
+            const newUser = {
+                id: generateId(),
+                name: name,
+                email: email,
+                business: business,
+                businessType: businessType,
+                password: simpleHash(password),
+                joinDate: new Date().toISOString()
+            };
+            
+            // Simpan user
+            users.push(newUser);
+            localStorage.setItem('cyuan_users', JSON.stringify(users));
+            
+            // Set sebagai user saat ini
+            currentUser = newUser;
+            
+            // Buat session
+            const sessions = JSON.parse(localStorage.getItem('cyuan_sessions'));
+            const now = new Date().getTime();
+            const expiry = now + (24 * 60 * 60 * 1000); // 1 hari
+            
+            sessions.userId = newUser.id;
+            sessions.expiry = expiry;
+            localStorage.setItem('cyuan_sessions', JSON.stringify(sessions));
+            
+            // Tampilkan main app
+            showNotification(`Akun berhasil dibuat! Selamat bergabung, ${name}!`, 'success');
+            showMainApp();
+        }
+        
+        // Handle logout
+        function handleLogout(e) {
+            if (e) e.preventDefault();
+            
+            // Hapus session
+            localStorage.setItem('cyuan_sessions', JSON.stringify({}));
+            
+            // Reset current user
+            currentUser = null;
+            
+            // Tampilkan login screen
+            showNotification('Sampai jumpa lagi!', 'info');
+            showLoginScreen();
+        }
+        
+        // Update profile
+        function updateProfile(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('profile-name').value;
+            const email = document.getElementById('profile-email').value;
+            const business = document.getElementById('profile-business').value;
+            const businessType = document.getElementById('profile-business-type').value;
+            const password = document.getElementById('profile-password').value;
+            
+            // Validasi
+            if (name.trim() === '' || !validateEmail(email) || business.trim() === '' || businessType === '') {
+                showNotification('Harap periksa kembali data yang diisi', 'error');
+                return;
+            }
+            
+            // Cek apakah email sudah digunakan oleh user lain
+            const users = JSON.parse(localStorage.getItem('cyuan_users'));
+            const emailExists = users.find(u => u.email === email && u.id !== currentUser.id);
+            
+            if (emailExists) {
+                showNotification('Email sudah digunakan oleh akun lain', 'error');
+                return;
+            }
+            
+            // Update data user
+            const updatedUser = {
+                ...currentUser,
+                name: name,
+                email: email,
+                business: business,
+                businessType: businessType
+            };
+            
+            // Update password jika diisi
+            if (password.trim() !== '') {
+                if (password.length < 6) {
+                    showNotification('Password minimal 6 karakter', 'error');
+                    return;
+                }
+                updatedUser.password = simpleHash(password);
+            }
+            
+            // Update di localStorage
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = updatedUser;
+                localStorage.setItem('cyuan_users', JSON.stringify(users));
+                currentUser = updatedUser;
+                
+                // Update UI
+                updateUserUI();
+                showNotification('Profil berhasil diperbarui!', 'success');
+                showDashboard();
+            }
+        }
+        
+        // Load data user ke form profile
+        function loadProfileData() {
+            if (!currentUser) return;
+            
+            document.getElementById('profile-name').value = currentUser.name;
+            document.getElementById('profile-email').value = currentUser.email;
+            document.getElementById('profile-business').value = currentUser.business;
+            document.getElementById('profile-business-type').value = currentUser.businessType;
+            document.getElementById('profile-password').value = '';
+        }
+        
+        // Update UI dengan data user
+        function updateUserUI() {
+            if (!currentUser) return;
+            
+            document.getElementById('user-business-name').textContent = currentUser.business;
+        }
+        
+        // Load data keuangan
+        function loadFinanceData() {
+            if (!currentUser) return;
+            
+            const allRecords = JSON.parse(localStorage.getItem('cyuan_finance'));
+            financeRecords = allRecords.filter(record => record.userId === currentUser.id);
+            
+            // Urutkan berdasarkan tanggal (terbaru dulu)
+            financeRecords.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            updateFinanceUI();
+        }
+        
+        // Update UI keuangan
+        function updateFinanceUI() {
+            // Filter records
+            let filteredRecords = financeRecords;
+            if (currentFilter === 'income') {
+                filteredRecords = financeRecords.filter(record => record.type === 'income');
+            } else if (currentFilter === 'expense') {
+                filteredRecords = financeRecords.filter(record => record.type === 'expense');
+            }
+            
+            // Update daftar
+            const financeList = document.getElementById('finance-list');
+            
+            if (filteredRecords.length === 0) {
+                financeList.innerHTML = `
+                    <div class="p-4 text-center text-muted">
+                        <i class="bi bi-cash-stack display-6 mb-3"></i>
+                        <p>Belum ada pencatatan keuangan. Mulai tambahkan pencatatan pertama Anda!</p>
+                    </div>
+                `;
+            } else {
+                financeList.innerHTML = filteredRecords.map(record => `
+                    <div class="finance-item finance-item-${record.type} p-3 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">${record.description}</h6>
+                                <small class="text-muted">${formatDate(record.date)} • ${record.category}</small>
+                            </div>
+                            <div class="text-end">
+                                <div class="amount-${record.type}">${record.type === 'income' ? '+' : '-'} Rp ${formatNumber(record.amount)}</div>
+                                <small class="text-muted">${record.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}</small>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update totals
+            updateTotals();
+            
+            // Update maskot dan badge berdasarkan aktivitas
+            updateMaskot();
+            updateBadges();
+            updateMotivation();
+        }
+        
+        // Update total pemasukan, pengeluaran, dan saldo
+        function updateTotals() {
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+            
+            // Filter records untuk bulan ini
+            const monthlyRecords = financeRecords.filter(record => {
+                const recordDate = new Date(record.date);
+                return recordDate.getMonth() === currentMonth && recordDate.getFullYear() === currentYear;
+            });
+            
+            // Hitung total
+            const totalIncome = monthlyRecords
+                .filter(record => record.type === 'income')
+                .reduce((sum, record) => sum + record.amount, 0);
+                
+            const totalExpense = monthlyRecords
+                .filter(record => record.type === 'expense')
+                .reduce((sum, record) => sum + record.amount, 0);
+                
+            const totalBalance = totalIncome - totalExpense;
+            
+            // Update UI
+            document.getElementById('total-income').textContent = `Rp ${formatNumber(totalIncome)}`;
+            document.getElementById('total-expense').textContent = `Rp ${formatNumber(totalExpense)}`;
+            document.getElementById('total-balance').textContent = `Rp ${formatNumber(Math.abs(totalBalance))}`;
+            
+            // Update warna saldo
+            const balanceElement = document.getElementById('total-balance');
+            balanceElement.classList.remove('balance-positive', 'balance-negative', 'balance-neutral');
+            
+            if (totalBalance > 0) {
+                balanceElement.classList.add('balance-positive');
+            } else if (totalBalance < 0) {
+                balanceElement.classList.add('balance-negative');
+            } else {
+                balanceElement.classList.add('balance-neutral');
+            }
+        }
+        
+        // Tambah record keuangan
+        function addFinanceRecord(e) {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                showNotification('Silakan login terlebih dahulu', 'error');
+                return;
+            }
+            
+            const type = document.getElementById('finance-type').value;
+            const amount = parseInt(document.getElementById('finance-amount').value);
+            const description = document.getElementById('finance-description').value;
+            const category = document.getElementById('finance-category').value;
+            
+            // Validasi
+            if (type === '' || isNaN(amount) || amount <= 0 || description.trim() === '' || category === '') {
+                showNotification('Harap isi semua field dengan benar', 'error');
+                return;
+            }
+            
+            // Buat record baru
+            const newRecord = {
+                id: generateId(),
+                userId: currentUser.id,
+                type: type,
+                amount: amount,
+                description: description,
+                category: category,
+                date: new Date().toISOString()
+            };
+            
+            // Simpan ke localStorage
+            const allRecords = JSON.parse(localStorage.getItem('cyuan_finance'));
+            allRecords.push(newRecord);
+            localStorage.setItem('cyuan_finance', JSON.stringify(allRecords));
+            
+            // Tambahkan ke financeRecords dan update UI
+            financeRecords.unshift(newRecord);
+            updateFinanceUI();
+            
+            // Reset form
+            document.getElementById('finance-form').reset();
+            
+            // Tampilkan notifikasi
+            const typeText = type === 'income' ? 'Pemasukan' : 'Pengeluaran';
+            showNotification(`${typeText} berhasil dicatat!`, 'success');
+            
+            // Update maskot
+            updateMaskot();
+        }
+        
+        // Filter records
+        function filterRecords(filter) {
+            currentFilter = filter;
+            
+            // Update tombol aktif
+            document.getElementById('filter-all').classList.remove('btn-primary');
+            document.getElementById('filter-income').classList.remove('btn-primary');
+            document.getElementById('filter-expense').classList.remove('btn-primary');
+            
+            document.getElementById('filter-all').classList.add('btn-outline-secondary');
+            document.getElementById('filter-income').classList.add('btn-outline-success');
+            document.getElementById('filter-expense').classList.add('btn-outline-warning');
+            
+            if (filter === 'all') {
+                document.getElementById('filter-all').classList.remove('btn-outline-secondary');
+                document.getElementById('filter-all').classList.add('btn-primary');
+            } else if (filter === 'income') {
+                document.getElementById('filter-income').classList.remove('btn-outline-success');
+                document.getElementById('filter-income').classList.add('btn-primary');
+            } else if (filter === 'expense') {
+                document.getElementById('filter-expense').classList.remove('btn-outline-warning');
+                document.getElementById('filter-expense').classList.add('btn-primary');
+            }
+            
+            updateFinanceUI();
+        }
+        
+        // Update maskot berdasarkan aktivitas
+        function updateMaskot() {
+            if (!currentUser) return;
+            
+            const maskotFace = document.getElementById('maskot-face');
+            const maskotMessage = document.getElementById('maskot-message');
+            
+            // Cek kapan terakhir mencatat
+            const now = new Date();
+            let lastRecordDate = null;
+            
+            if (financeRecords.length > 0) {
+                lastRecordDate = new Date(financeRecords[0].date);
+                const daysSinceLastRecord = Math.floor((now - lastRecordDate) / (1000 * 60 * 60 * 24));
+                
+                if (daysSinceLastRecord === 0) {
+                    // Hari ini sudah mencatat
+                    maskotFace.textContent = '😊';
+                    const messages = maskotMessages.happy;
+                    maskotMessage.textContent = messages[Math.floor(Math.random() * messages.length)];
+                    
+                    // Tampilkan pesan
+                    maskotMessage.classList.add('show');
+                    setTimeout(() => maskotMessage.classList.remove('show'), 3000);
+                } else if (daysSinceLastRecord <= 2) {
+                    // 1-2 hari tidak mencatat
+                    maskotFace.textContent = '😐';
+                    const messages = maskotMessages.neutral;
+                    maskotMessage.textContent = messages[Math.floor(Math.random() * messages.length)];
+                } else {
+                    // Lebih dari 2 hari tidak mencatat
+                    maskotFace.textContent = '😔';
+                    const messages = maskotMessages.sad;
+                    maskotMessage.textContent = messages[Math.floor(Math.random() * messages.length)];
+                    
+                    // Tampilkan notifikasi
+                    if (daysSinceLastRecord === 3) {
+                        showNotification('Cyuan kangen dicatet hari ini', 'info');
+                    }
+                }
+            } else {
+                // Belum ada catatan sama sekali
+                maskotFace.textContent = '👋';
+                maskotMessage.textContent = 'Halo! Yuk, mulai catat keuanganmu hari ini';
+            }
+        }
+        
+        // Update badge berdasarkan aktivitas
+        function updateBadges() {
+            // Reset semua badge ke hidden
+            document.getElementById('badge-3').classList.add('hidden');
+            document.getElementById('badge-4').classList.add('hidden');
+            
+            // Berikan badge berdasarkan kondisi
+            if (financeRecords.length >= 5) {
+                document.getElementById('badge-3').classList.remove('hidden');
+            }
+            
+            if (financeRecords.length >= 10) {
+                document.getElementById('badge-4').classList.remove('hidden');
+            }
+            
+            // Update badge "Anak Rajin" jika sudah mencatat hari ini
+            const today = new Date().toDateString();
+            const hasRecordedToday = financeRecords.some(record => {
+                const recordDate = new Date(record.date).toDateString();
+                return recordDate === today;
+            });
+            
+            if (hasRecordedToday) {
+                document.getElementById('badge-1').textContent = "Anak Rajin";
+            } else {
+                document.getElementById('badge-1').textContent = "Ayo Mulai";
+            }
+            
+            // Update badge "Pejuang Cuan" jika saldo positif
+            const totalIncome = financeRecords
+                .filter(record => record.type === 'income')
+                .reduce((sum, record) => sum + record.amount, 0);
+                
+            const totalExpense = financeRecords
+                .filter(record => record.type === 'expense')
+                .reduce((sum, record) => sum + record.amount, 0);
+                
+            if (totalIncome > totalExpense) {
+                document.getElementById('badge-2').textContent = "Pejuang Cuan";
+            } else {
+                document.getElementById('badge-2').textContent = "Pejuang UMKM";
+            }
+        }
+        
+        // Update motivasi
+        function updateMotivation() {
+            const motivationElement = document.getElementById('motivation-text');
+            const randomIndex = Math.floor(Math.random() * motivationQuotes.length);
+            motivationElement.textContent = `"${motivationQuotes[randomIndex]}"`;
+        }
+        
+        // Tampilkan notifikasi
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const notificationMessage = document.getElementById('notification-message');
+            
+            // Set pesan
+            notificationMessage.textContent = message;
+            
+            // Set warna berdasarkan tipe
+            notification.style.backgroundColor = '';
+            if (type === 'success') {
+                notification.style.backgroundColor = 'var(--light-mint)';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = 'var(--light-peach)';
+            } else {
+                notification.style.backgroundColor = 'var(--light-lavender)';
+            }
+            
+            // Tampilkan notifikasi
+            notification.classList.add('show');
+            
+            // Sembunyikan setelah 3 detik
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Helper functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function simpleHash(str) {
+            // Hash sederhana untuk demo (tidak aman untuk produksi)
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return hash.toString();
+        }
+        
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            return date.toLocaleDateString('id-ID', options);
+        }
+        
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        
+        function loadUserData() {
+            // Load data user dan keuangan
+            loadFinanceData();
+        }
+        
+        // Register service worker untuk PWA
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('service-worker.js')
+                        .then(registration => {
+                            console.log('ServiceWorker registered successfully:', registration.scope);
+                        })
+                        .catch(error => {
+                            console.log('ServiceWorker registration failed:', error);
+                        });
+                });
+            }
+        }
+    </script>
+</body>
+</html>
